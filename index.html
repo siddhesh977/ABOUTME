@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siddhesh Raikar</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* Basic Reset and Variables */
+        :root {
+            --primary-color: #3f51b5; /* Deep Indigo Blue */
+            --accent-color: #ff4081; /* Bright Pink Accent for hovers */
+            --background-dark: #222;
+            --background-light: #f4f4f4;
+            --text-light: #fff;
+            --text-dark: #333;
+            --card-bg: #fff;
+            --font-heading: 'Montserrat', sans-serif;
+            --font-body: 'Roboto', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--background-light);
+            scroll-behavior: smooth;
+        }
+
+        /* Utility Class */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: var(--background-dark);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        header h1 {
+            font-family: var(--font-heading);
+            font-size: 1.8em;
+            color: var(--text-light);
+        }
+
+        header ul {
+            list-style: none;
+            display: flex;
+        }
+
+        header ul li {
+            margin-left: 30px;
+        }
+
+        header ul a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 500;
+            padding: 5px 0;
+            transition: color 0.3s, border-color 0.3s;
+        }
+
+        header ul a:hover,
+        header ul a.active {
+            color: var(--accent-color);
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        /* Sections */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section h2 {
+            font-family: var(--font-heading);
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.5em;
+            color: var(--primary-color);
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        /* Subtle Underline Effect */
+        .section h2::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background: var(--accent-color);
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        /* Hero Section */
+        #hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #673ab7 100%);
+            color: var(--text-light);
+            text-align: center;
+            padding: 120px 0;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-content h2 {
+            font-size: 4em;
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+        
+        .hero-content h2::after {
+            content: none;
+        }
+
+        .hero-content p {
+            font-size: 1.5em;
+            margin-bottom: 35px;
+            font-weight: 300;
+        }
+
+        /* Call To Action Button */
+        .cta-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--accent-color);
+            color: var(--text-light);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .cta-button:hover {
+            background-color: #d81b60;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Profile Photo Styling */
+        .profile-photo-container {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .profile-photo {
+            width: 180px; 
+            height: 180px;
+            border-radius: 50%; 
+            object-fit: cover; 
+            border: 5px solid var(--card-bg); 
+            box-shadow: 0 0 0 5px var(--primary-color); 
+            transition: transform 0.3s;
+        }
+
+        .profile-photo:hover {
+            transform: scale(1.05); 
+        }
+
+        /* About Section text */
+        #about p {
+            max-width: 800px;
+            margin: 15px auto;
+            text-align: center;
+            font-size: 1.1em;
+            color: var(--text-dark);
+        }
+        
+        /* Projects Grid */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid var(--primary-color);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-card h3 {
+            font-family: var(--font-heading);
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.5em;
+        }
+
+        .project-card a {
+            color: var(--accent-color);
+            text-decoration: none;
+            margin-right: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .project-card a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Skills List (Tag Cloud Style) */
+        .skills-list {
+            list-style: none;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        .skills-list li {
+            display: inline-block;
+            background-color: var(--card-bg);
+            color: var(--primary-color);
+            padding: 8px 18px;
+            margin: 8px;
+            border-radius: 20px;
+            border: 2px solid var(--primary-color);
+            font-weight: 500;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .skills-list li:hover {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+        }
+        
+        /* Contact Section */
+        #contact {
+            text-align: center;
+        }
+
+        /* Contact Social Links */
+        .social-links {
+            margin-top: 30px;
+            font-size: 1.5em;
+        }
+
+        .social-links a {
+            color: var(--primary-color);
+            text-decoration: none;
+            margin: 0 15px;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--background-dark);
+            color: var(--text-light);
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-content h2 {
+                font-size: 3em;
+            }
+
+            header nav {
+                flex-direction: column;
+                padding-bottom: 10px;
+            }
+
+            header ul {
+                margin-top: 10px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            header ul li {
+                margin: 5px 10px;
+            }
+            
+            .section {
+                padding: 50px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <h1>Siddhesh Raikar</h1>
+            <ul>
+                <li><a href="#hero" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <section id="hero" class="hero-section section">
+            <div class="hero-content">
+                <h2>Hello, I'm Siddhesh Raikar</h2>
+                <p>A  TE Student in Information Technology and a specialized Android Developer focusing on modern, user-centric mobile applications,Web Development,Marketing strategies.</p>
+                <a href="#projects" class="cta-button">Explore My Portfolio</a>
+            </div>
+        </section>
+
+        <section id="about" class="section">
+            <div class="profile-photo-container">
+                <img src="croed.JPG" alt="Your Name Profile Photo" class="profile-photo">
+            </div>
+
+            <h2>About Me</h2>
+            <p>I am a passionate TE (Third-Year Engineering) student in Information Technology with a diploma background in computer Engineering, specializing in Android Development.</p>
+            <p>I operate with a full-lifecycle developer mindset, dedicated to transforming complex concepts into production-grade mobile and web solutions. My core focus is on delivering projects defined by exceptional code quality and optimized performance.Beyond front-end capabilities, I possess strong experience working with backend databases and integration, ensuring robust and scalable application architecture. I am actively pursuing opportunities to integrate cutting-edge technologies, particularly AI and machine learning, across both mobile and web ecosystems to build smarter, more capable applications.</p>
+        </section>
+
+        <section id="projects" class="section">
+            <h2>Featured Projects</h2>
+            <div class="project-grid">
+              <!-- Project 1: Health Hub -->
+                <div class="project-card">
+                    <h3><i class="fas fa-heartbeat"></i> Health Hub: AI Health Assistant</h3>
+                    <p>An all-in-one Android preventative care tool. Key features include heart issue prediction, personalized diet planning based on health inputs, medicine reminders, and basic eye care checks to detect health problems early.</p>
+                     <a href="https://github.com/siddhesh977/healthhub" target="_blank">GitHub Repo</a>
+                </div>
+                
+                <!-- Project 2: Vision Fitness -->
+                <div class="project-card">
+                    <h3><i class="fas fa-running"></i> Vision Fitness: Ultimate Companion</h3>
+                    <p>A comprehensive fitness platform built with Java and XML. Offers customized workout routines, self-defense tutorials, health monitoring (like BMI calculator), and an integrated e-commerce section for purchasing gym equipment.</p>
+                   <a href="https://github.com/siddhesh977/VisionFitness-Androif-Application" target="_blank">GitHub Repo</a>
+                </div>
+                
+                <!-- Project 3: Sentiment Analyzer -->
+                <div class="project-card">
+                    <h3><i class="fas fa-comments"></i> Sentiment Analyzer Tool</h3>
+                    <p>A simple, focused Android application that utilizes text processing algorithms to instantly analyze user-provided paragraphs. It generates an accurate sentiment rating, classifying the input as Positive, Negative, or Moderate.</p>
+                     <a href="https://github.com/siddhesh977/Ai-sentiment-Analyzer" target="_blank">GitHub Repo</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="section">
+            <h2>Core Competencies</h2>
+            <ul class="skills-list">
+                <li><i class="fab fa-python"></i> Python</li>
+                <li><i class="fas fa-code"></i> Java / Kotlin</li>
+                <li><i class="fas fa-robot"></i> Machine Learning (ML)</li>
+                
+                <!-- Mobile Expertise -->
+                <li><i class="fas fa-mobile-alt"></i> Android Native (SDK)</li>
+                <li><i class="fab fa-google"></i> Flutter / Dart</li>
+                
+                <!-- Data & Web -->
+                <li><i class="fas fa-database"></i> SQL / SQLite</li>
+                <li><i class="fas fa-database"></i> MongoDB (NoSQL)</li>
+                <li><i class="fas fa-globe"></i> Web Development (Full Stack)</li>
+                <li><i class="fab fa-google"></i> Firebase / Cloud</li>
+                
+                <!-- Architecture & Tools -->
+                <li><i class="fas fa-layer-group"></i> Android Architecture (MVVM)</li>
+                <li><i class="fas fa-pencil-ruler"></i> UI/UX Design</li>
+                <li><i class="fas fa-code-branch"></i> Git / GitHub</li>
+            </ul>
+        </section>
+
+        <section id="contact" class="section">
+            <h2>Let's Connect</h2>
+            <p style="text-align: center; margin-bottom: 30px; font-size: 1.1em;">I am currently seeking for roles in IT industry. If you have an exciting project or opportunity, please reach out.</p>
+            
+            <a href="mailto:siddheshraikar977@gmail.com" class="cta-button">Send Me an Email</a>
+            
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/siddhesh-raikar-b7a080332/" target="_blank"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/siddhesh977" target="_blank"><i class="fab fa-github"></i></a>
+                <a href="https://x.com/sidd_977" target="_blank"><i class="fab fa-twitter"></i></a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Designed and Developed by Your Name | &copy; 2025</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('header nav ul li a');
+
+            // Function to set the active link
+            function setActiveLink(id) {
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${id}`) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+
+            // Observer for section visibility
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.4 
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        setActiveLink(entry.target.id);
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all sections
+            sections.forEach(section => {
+                if(section.id) {
+                    observer.observe(section);
+                }
+            });
+
+            // Set 'Home' as active on load
+            setActiveLink('hero');
+        });
+    </script>
+</body>
+</html>
